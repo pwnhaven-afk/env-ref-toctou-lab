@@ -1,0 +1,26 @@
+name: promote
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    environment: ProdGate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+      - name: configure ssh
+        env:
+          KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          git config user.name lab
+          git config user.email lab@example.com
+          git remote set-url origin git@github.com:pwnhaven-afk/env-ref-toctou-lab.git
+      - name: force-push staging to prod
+        run: git push origin staging:prod --force
