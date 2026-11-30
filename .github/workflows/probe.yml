@@ -1,0 +1,16 @@
+name: probe
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ProdGate
+    steps:
+      - name: checkout-staging
+        uses: actions/checkout@v4
+        with:
+          ref: staging
+      - name: show
+        run: |
+          echo "TIP=$(git rev-parse HEAD)"
+          echo "FILE=$(cat staging.txt)"
