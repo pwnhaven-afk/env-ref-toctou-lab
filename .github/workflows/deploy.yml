@@ -1,0 +1,13 @@
+name: deploy
+on:
+  push:
+    branches: [prod]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: DeployProd
+    steps:
+      - name: show
+        env:
+          CANARY: ${{ secrets.CANARY }}
+        run: echo "DEPLOY_SECRETLEN=${#CANARY} MARKER=SWAPPED"
